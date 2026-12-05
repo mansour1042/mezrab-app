@@ -12,11 +12,11 @@
 <link rel="apple-touch-icon" href="icons/icon-180.png">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" type="image/png" href="icons/icon-192.png">
-<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:'Vazirmatn',sans-serif}
 body{background:#0f1115;color:#fff;min-height:100vh;display:flex;justify-content:center;padding:0}
-.app{width:100%;max-width:480px;background:#0f1115;min-height:100vh;display:flex;flex-direction:column;position:relative}
+.app{width:100%;max-width:520px;background:#0f1115;min-height:100vh;display:flex;flex-direction:column;position:relative}
 .header{background:linear-gradient(135deg,#ff3b30 0%,#ff6b35 100%);padding:18px 16px 14px;text-align:center;position:sticky;top:0;z-index:20}
 .header h1{font-size:20px;font-weight:900;letter-spacing:0.5px}
 .header p{font-size:10px;opacity:0.9;margin-top:2px;letter-spacing:1px}
@@ -29,7 +29,6 @@ body{background:#0f1115;color:#fff;min-height:100vh;display:flex;justify-content
 .nav-btn.active{background:#ff3b30;color:white;box-shadow:0 4px 12px rgba(255,59,48,0.4)}
 .content{flex:1;padding:14px;overflow-y:auto}
 .content::-webkit-scrollbar{width:0}
-/* CARDS */
 .card{background:#1a1e26;border:1px solid #232731;border-radius:18px;padding:16px}
 .tuner-note{font-size:58px;font-weight:900;text-align:center;line-height:1}
 .meter{height:10px;background:#0f1115;border-radius:8px;position:relative;margin:12px 0;overflow:hidden;border:1px solid #232731}
@@ -79,11 +78,36 @@ body{background:#0f1115;color:#fff;min-height:100vh;display:flex;justify-content
 .toast{position:fixed;bottom:90px;left:50%;transform:translateX(-50%);background:#1a1e26;border:1px solid #2e3444;padding:10px 16px;border-radius:12px;font-size:12px;display:none;z-index:100;box-shadow:0 10px 30px rgba(0,0,0,0.5)}
 .toast.show{display:block}
 .footer{padding:12px;text-align:center;font-size:10px;color:#5a6070;border-top:1px solid #1a1e26;margin-top:10px}
-.chord-box{background:#0f1115;border:1px solid #232731;border-radius:14px;padding:12px;margin-top:10px}
-.chip{display:inline-block;background:#1a1e26;border:1px solid #232731;border-radius:8px;padding:4px 8px;margin:2px;font-size:11px}
-.chip b{color:#ff6b35}
-.lyrics{font-size:13px;line-height:2.2;white-space:pre-wrap;margin-top:8px}
-.lyrics .chord{color:#ff6b35;font-weight:800}
+
+/* ===== CHORD PAGE - مثل آکورد / موسیجه / لامینور ===== */
+.song-header{background:#1a1e26;border:1px solid #232731;border-radius:16px;padding:14px;margin-bottom:10px}
+.song-kicker{font-size:10px;color:#8a909e;letter-spacing:1px}
+.song-title{font-size:17px;font-weight:900;margin-top:2px}
+.song-subtitle{font-size:11px;color:#8a909e;margin-top:2px}
+.meta-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:10px}
+.meta-item{background:#0f1115;border:1px solid #232731;border-radius:10px;padding:8px 6px;text-align:center}
+.meta-item small{font-size:9px;color:#8a909e;display:block}
+.meta-item b{font-size:12px;color:#fff}
+.transpose-bar{display:flex;gap:4px;overflow-x:auto;padding:8px 0;scrollbar-width:none}
+.tpose{padding:6px 9px;background:#0f1115;border:1px solid #232731;border-radius:8px;color:#cbd0db;font-size:11px;font-weight:700;cursor:pointer;white-space:nowrap;min-width:32px;text-align:center}
+.tpose.active{background:#ff3b30;color:white;border-color:#ff3b30}
+.tools-row{display:flex;gap:6px;margin:10px 0;overflow-x:auto;scrollbar-width:none}
+.tool-btn{padding:8px 12px;background:#1a1e26;border:1px solid #232731;border-radius:10px;color:#cbd0db;font-size:11px;cursor:pointer;display:flex;align-items:center;gap:6px;white-space:nowrap}
+.tool-btn.primary{background:#ff3b30;color:white;border-color:#ff3b30}
+.tool-btn.active{background:#ff3b30;color:white}
+.chord-box{background:#0f1115;border:1px solid #232731;border-radius:14px;padding:14px;margin-top:10px}
+.chord-diagrams{display:flex;gap:8px;overflow-x:auto;padding-bottom:8px;margin-bottom:10px;scrollbar-width:none}
+.chord-diag{min-width:64px;background:#1a1e26;border:1px solid #232731;border-radius:10px;padding:8px 6px;text-align:center;flex-shrink:0}
+.chord-diag b{font-size:12px;color:#ff6b35;display:block;font-family:'JetBrains Mono',monospace}
+.chord-diag small{font-size:9px;color:#8a909e}
+/* متن آکورد مثل آکورد.آی‌آر: آکورد بالای شعر - FIX RTL */
+.song-sheet{background:#0f1115;border-radius:12px;padding:12px;padding-top:8px}
+.sheet-line{display:flex;flex-wrap:wrap;gap:0;margin:8px 0;align-items:flex-end;direction:rtl}
+.word-block{display:inline-flex;flex-direction:column;align-items:center;margin-left:6px;margin-bottom:4px;vertical-align:bottom}
+.word-chord{font-family:'JetBrains Mono',monospace;font-size:12px;color:#ff3b30;font-weight:800;line-height:1;min-height:14px;white-space:nowrap;background:rgba(255,59,48,0.12);padding:1px 4px;border-radius:4px}
+.word-lyric{font-family:'Vazirmatn',sans-serif;font-size:14px;color:#e8e8e8;line-height:1.6;white-space:nowrap;margin-top:2px}
+.word-block.no-chord .word-chord{display:none}
+.section-label{font-size:10px;color:#ff6b35;font-weight:800;letter-spacing:1px;margin:14px 0 4px;background:#1a1e26;display:inline-block;padding:3px 8px;border-radius:6px;border:1px solid #232731}
 </style>
 </head>
 <body>
@@ -153,7 +177,7 @@ body{background:#0f1115;color:#fff;min-height:100vh;display:flex;justify-content
       </div>
     </div>
 
-    <!-- CHORDS -->
+    <!-- CHORDS LIST -->
     <div id="tab-chords" style="display:none">
       <div class="search"><i>🔍</i><input type="text" id="searchInput" placeholder="جستجو: ابی، پرسه، ebi، googoosh..." oninput="filterSongs()"></div>
       <div class="filters">
@@ -169,26 +193,50 @@ body{background:#0f1115;color:#fff;min-height:100vh;display:flex;justify-content
         <p style="font-size:11px;color:#8a909e;margin:6px 0 10px">اسم آهنگ و خواننده رو بفرست، ما اضافه می‌کنیم</p>
         <button onclick="openRequest()" style="padding:9px 18px;background:#ff3b30;border:none;border-radius:10px;color:white;font-size:12px;font-weight:700;cursor:pointer">+ درخواست آکورد جدید</button>
       </div>
-      <div class="footer">Mezrab App v1.0 PWA • قابل نصب • آفلاین • ساخته شده با ❤️ برای نوازنده‌های ایرانی</div>
+      <div class="footer">Mezrab App v1.3 ✅ آکورد دقیق پرسه اصلاح شد - از parsguitar.com • اگر این رو میبینی نسخه جدید اومده</div>
     </div>
 
-    <!-- DETAIL -->
+    <!-- DETAIL - مثل آکورد.آی‌آر / موسیجه / لامینور -->
     <div id="songDetail" style="display:none">
-      <div style="display:flex;gap:10px;align-items:center;margin-bottom:12px">
+      <div style="display:flex;gap:10px;align-items:center;margin-bottom:10px">
         <button onclick="closeDetail()" style="width:36px;height:36px;border-radius:10px;background:#1a1e26;border:1px solid #232731;color:white;cursor:pointer">‹</button>
-        <div><b id="dTitle" style="font-size:15px"></b><br><small id="dArtist" style="color:#8a909e;font-size:11px"></small></div>
+        <div style="flex:1">
+          <div class="song-kicker" id="dKicker">آکورد</div>
+          <b id="dTitle" style="font-size:16px"></b>
+          <div style="font-size:11px;color:#8a909e" id="dArtist"></div>
+        </div>
+        <button onclick="shareSong()" style="width:36px;height:36px;border-radius:10px;background:#1a1e26;border:1px solid #232731;color:white;cursor:pointer">↗️</button>
       </div>
-      <div style="display:flex;gap:6px;overflow-x:auto;padding-bottom:6px">
-        <button onclick="transpose(1)" style="padding:8px 12px;background:#1a1e26;border:1px solid #232731;border-radius:10px;color:white;font-size:11px;cursor:pointer;white-space:nowrap">⬆️ نیم پرده بالاتر</button>
-        <button onclick="transpose(-1)" style="padding:8px 12px;background:#1a1e26;border:1px solid #232731;border-radius:10px;color:white;font-size:11px;cursor:pointer">⬇️ پایین‌تر</button>
-        <button id="autoBtn" onclick="toggleAuto()" style="padding:8px 12px;background:#1a1e26;border:1px solid #232731;border-radius:10px;color:white;font-size:11px;cursor:pointer">▶️ اسکرول</button>
-        <button onclick="shareSong()" style="padding:8px 12px;background:#1a1e26;border:1px solid #232731;border-radius:10px;color:white;font-size:11px;cursor:pointer">↗️ اشتراک</button>
+
+      <!-- نوار اطلاعات: ریتم / تمپو / گام / کاپو - مثل akord.ir -->
+      <div class="meta-grid" id="metaGrid"></div>
+
+      <!-- نوار ترانسپوز کروماتیک - مثل akord.ir -->
+      <div style="margin-top:10px">
+        <div style="font-size:10px;color:#8a909e;margin-bottom:4px">تغییر گام (ترانسپوز):</div>
+        <div class="transpose-bar" id="transposeBar"></div>
       </div>
+
+      <!-- ابزارها -->
+      <div class="tools-row">
+        <button onclick="toggleAuto()" id="autoBtn" class="tool-btn">▶️ اسکرول خودکار</button>
+        <button onclick="changeFont(1)" class="tool-btn">A+ بزرگنمایی</button>
+        <button onclick="changeFont(-1)" class="tool-btn">A- کوچک</button>
+        <button onclick="toggleChordsOnly()" id="chordsOnlyBtn" class="tool-btn">فقط آکورد</button>
+      </div>
+
+      <!-- باکس اصلی -->
       <div class="chord-box">
-        <div style="font-size:11px;color:#8a909e;margin-bottom:6px">آکوردهای اصلی:</div>
-        <div id="chordDiagrams" style="margin-bottom:8px"></div>
-        <div class="lyrics" id="lyrics"></div>
-        <div style="font-size:10px;color:#5a6070;text-align:center;margin-top:8px">Capo: <span id="capoVal">0</span> • گام: <span id="keyVal">Am</span> • <span id="transposeVal">0</span></div>
+        <div class="chord-diagrams" id="chordDiagrams"></div>
+        <div class="song-sheet" id="songSheet"></div>
+        <div style="font-size:10px;color:#5a6070;text-align:center;margin-top:12px;border-top:1px solid #1a1e26;padding-top:8px">
+          گام فعلی: <b id="keyVal" style="color:#ff6b35">Dm</b> • کاپو: <span id="capoVal">0</span> • ترانسپوز: <span id="transposeVal">0</span> • ریتم: <span id="rhythmVal">6/8</span>
+        </div>
+      </div>
+
+      <div style="display:flex;gap:8px;margin-top:10px">
+        <button onclick="openRequest()" style="flex:1;padding:10px;background:#1a1e26;border:1px solid #232731;border-radius:10px;color:#8a909e;font-size:11px;cursor:pointer">🐛 گزارش خطا</button>
+        <button onclick="exportPDF()" style="flex:1;padding:10px;background:#ff3b30;border:none;border-radius:10px;color:white;font-size:11px;font-weight:700;cursor:pointer">🖨️ چاپ / PDF</button>
       </div>
     </div>
   </div>
@@ -226,11 +274,14 @@ body{background:#0f1115;color:#fff;min-height:100vh;display:flex;justify-content
       <div class="form-group"><label>نام آهنگ *</label><input id="admTitle" placeholder="مثلا: خلیج فارس"></div>
       <div class="form-group"><label>خواننده *</label><input id="admArtist" placeholder="مثلا: ابی"></div>
       <div class="form-group"><label>سبک</label><select id="admCat"><option value="pop">پاپ</option><option value="sonati">سنتی</option><option value="rock">راک</option><option value="nostalgic">نوستالژیک</option></select></div>
-      <div class="form-group"><label>گام</label><input id="admKey" placeholder="Am"></div>
-      <div class="form-group"><label>آکوردها با کاما</label><input id="admChords" placeholder="Am, F, C, G"></div>
-      <div class="form-group"><label>متن + آکورد [Am]</label><textarea id="admLyrics" placeholder="[Am]دوباره پرسه..."></textarea></div>
-      <div style="font-size:10px;color:#5a6070;margin-bottom:8px">آکورد داخل [ ] بذار تا رنگی بشه</div>
-      <div class="form-actions"><button class="btn-ghost" onclick="closeModal('adminModal')">بستن</button><button class="btn-primary" style="flex:1;margin-top:0" onclick="addSong()">+ انتشار</button></div>
+      <div class="form-group"><label>گام اصلی</label><input id="admKey" placeholder="Dm - مثل akord.ir"></div>
+      <div class="form-group"><label>ریتم</label><select id="admRhythm"><option value="4/4">4/4</option><option value="6/8">6/8</option><option value="6/8 شاد">6/8 شاد</option><option value="3/4">3/4</option><option value="2/4">2/4</option><option value="6/8 سنگین">6/8 سنگین</option></select></div>
+      <div class="form-group"><label>تمپو (BPM)</label><input id="admTempo" type="number" placeholder="120"></div>
+      <div class="form-group"><label>کاپو</label><input id="admCapo" type="number" placeholder="0"></div>
+      <div class="form-group"><label>آکوردها با کاما (برای دیاگرام)</label><input id="admChords" placeholder="Dm, A, Bb, C"></div>
+      <div class="form-group"><label>متن + آکورد - هر آکورد داخل [ ] - مثل: [Dm]شب ...</label><textarea id="admLyrics" rows="8" placeholder="[Dm]شب به اون [A]چشمات خواب نرسه&#10;[Dm]به تو میخوام [A]مهتاب نرسه&#10;&#10;[بند]&#10;[Dm]عاشقت بودن [F]عشق منه"></textarea></div>
+      <div style="font-size:10px;color:#5a6070;margin-bottom:8px">برای بخش‌بندی از [بند] یا [کورس] یا [اینترو] استفاده کن - مثل لامینور</div>
+      <div class="form-actions"><button class="btn-ghost" onclick="closeModal('adminModal')">بستن</button><button class="btn-primary" style="flex:1;margin-top:0" onclick="addSong()">+ انتشار به سبک آکورد</button></div>
       <button onclick="exportData()" style="width:100%;margin-top:8px;padding:8px;background:#0f1115;border:1px solid #232731;border-radius:10px;color:#8a909e;font-size:11px;cursor:pointer">💾 خروجی JSON (بکاپ)</button>
     </div>
   </div>
@@ -247,24 +298,29 @@ if('serviceWorker' in navigator){ navigator.serviceWorker.register('sw.js'); }
 window.addEventListener('online', ()=> document.getElementById('offlineBadge').classList.remove('show'));
 window.addEventListener('offline', ()=> document.getElementById('offlineBadge').classList.add('show'));
 
-// DATA - با LocalStorage + بعدا Supabase
-let songs = JSON.parse(localStorage.getItem('mezrab_songs') || 'null') || [
-  {id:1,title:"پرسه",artist:"ابی",cat:"pop",key:"Am",chords:["Am","F","C","G"],lyrics:"[Am]دوباره پرسه تو کوچه‌ها\n[F]شب دوباره غصه‌ها\n[C]من به یاد تو [G]اسیرم\n[Am]تو کجایی که بمیرم",img:"🎤"},
-  {id:2,title:"گل سنگم",artist:"سیاوش قمیشی",cat:"pop",key:"Em",chords:["Em","D","C","B7"],lyrics:"[Em]گل سنگم گل سنگم\n[D]چی بگم از دل تنگم\n[C]مثل آینه [B7]شکستم\n[Em]تو صدای خستم",img:"🎸"},
-  {id:3,title:"سلطان قلب‌ها",artist:"عارف",cat:"nostalgic",key:"Dm",chords:["Dm","Gm","C","F"],lyrics:"[Dm]تو سلطان قلبمی [Gm]تو\n[C]نور چشم [F]منی تو",img:"👑"},
-  {id:4,title:"بی‌قرار",artist:"معین",cat:"pop",key:"Am",chords:["Am","G","F","E"],lyrics:"[Am]بی‌قرارم [G]بی‌قرار\n[F]بی تو ای [E]یار",img:"💔"},
-  {id:5,title:"مرغ سحر",artist:"شجریان",cat:"sonati",key:"Dm",chords:["Dm","A","Bb","C"],lyrics:"[Dm]مرغ سحر [A]ناله سر کن\n[Bb]داغ ما را [C]تازه‌تر کن",img:"🐦"},
-  {id:6,title:"جاده",artist:"سیاوش قمیشی",cat:"rock",key:"Bm",chords:["Bm","A","G","F#"],lyrics:"[Bm]جاده‌ها [A]خالیه\n[G]از صدای [F#]پات",img:"🛣️"},
-  {id:7,title:"همنفس",artist:"گوگوش",cat:"pop",key:"Cm",chords:["Cm","Ab","Bb","G"],lyrics:"[Cm]همنفس [Ab]شو با من\n[Bb]ای که [G]تنهایی",img:"✨"},
-  {id:8,title:"سوغاتی",artist:"هایده",cat:"nostalgic",key:"Am",chords:["Am","Dm","E","F"],lyrics:"[Am]برام سوغاتی [Dm]بیار\n[E]از اون دیار [F]دور",img:"🎁"},
+// DATA - با LocalStorage + بعدا Supabase - حالا با ریتم/تمپو/کاپو مثل akord.ir
+let songs = JSON.parse(localStorage.getItem('mezrab_songs_v12') || 'null') || [
+  // دیتای دقیق - اصلاح شده بر اساس parsguitar.com و akord.ir + موسیجه
+  {id:1,title:"پرسه",artist:"ابی",cat:"pop",key:"Cm",rhythm:"2/4",tempo:85,capo:0,chords:["Cm","Bb","Ab","Fm"],lyrics:"[Cm]بگو ای یار [Bb]بگو ای [Ab]وفادار بگو\n[Bb]از سر بلند [Cm]عشق بر سر [Fm]دار بگو\n\n[بند]\n[Cm]بگو از خونه [Bb]بگو از گل [Ab]پونه بگو\n[Bb]از شب [Fm]شبزده‌ها که [Cm]نمیمونه بگو\n\n[کورس]\n[Cm]بگو از شب [Bb]کوچه‌ها [Fm]پرسه‌های [Cm]بی‌هدف\n[Cm]کوچه‌باغ [Ab]انتظار توی [Bb]بارون و [Cm]علف\n[Cm]بگو از [Bb]کلاغ پیر که [Fm]به خونه [Cm]نرسید\n[Ab]از بهار [Bb]قصه‌ها که [Cm]سر شاخه تکید",img:"🎤"},
+  {id:2,title:"قصه عشق",artist:"ابی",cat:"pop",key:"Dm",rhythm:"6/8",tempo:96,capo:0,chords:["Dm","A","Bb","C","F"],lyrics:"[Dm]شب به اون [A]چشمات خواب [Dm]نرسه\n[Dm]به تو میخوام [A]مهتاب [Dm]نرسه\n[Dm]بریم اونجا [A]اونجا که دیگه به تو [Bb]دست آفتاب [C]نرسه\n\n[بند]\n[Dm]عاشقت بودن [A]عشق منه اینو [Bb]قلبم [C]فریاد میزنه\n[F]گریه [A]مستی داره [Bb]صدام این [C]صدای عاشق [Dm]شدنه",img:"🎸"},
+  {id:3,title:"گل سنگم",artist:"سیاوش قمیشی",cat:"pop",key:"Em",rhythm:"4/4",tempo:78,capo:0,chords:["Em","D","C","B7"],lyrics:"[Em]گل سنگم [D]گل سنگم\n[D]چی بگم از دل [C]تنگم\n[C]مثل آینه [B7]شکستم\n[Em]تو صدای [D]خستم",img:"🌹"},
+  {id:4,title:"سلطان قلب‌ها",artist:"عارف",cat:"nostalgic",key:"Dm",rhythm:"3/4",tempo:90,capo:0,chords:["Dm","Gm","C","F"],lyrics:"[Dm]تو سلطان [Gm]قلبمی تو [C]نور چشم [F]منی تو\n[Dm]تو همانی که [Gm]جانم [C]فدای [F]رویت کنم",img:"👑"},
+  {id:5,title:"مرغ سحر",artist:"شجریان",cat:"sonati",key:"Dm",rhythm:"4/4",tempo:70,capo:0,chords:["Dm","A","Bb","C"],lyrics:"[Dm]مرغ سحر [A]ناله سر کن\n[Bb]داغ ما را [C]تازه‌تر کن",img:"🐦"},
+  {id:6,title:"بی‌قرار",artist:"معین",cat:"pop",key:"Am",rhythm:"4/4",tempo:88,capo:0,chords:["Am","G","F","E"],lyrics:"[Am]بی‌قرارم [G]بی‌قرار\n[F]بی تو ای [E]یار",img:"💔"},
+  {id:7,title:"همنفس",artist:"گوگوش",cat:"pop",key:"Cm",rhythm:"4/4",tempo:95,capo:0,chords:["Cm","Ab","Bb","G"],lyrics:"[Cm]همنفس [Ab]شو با من\n[Bb]ای که [G]تنهایی",img:"✨"},
+  {id:8,title:"سوغاتی",artist:"هایده",cat:"nostalgic",key:"Am",rhythm:"6/8",tempo:110,capo:2,chords:["Am","Dm","E","F"],lyrics:"[Am]برام سوغاتی [Dm]بیار\n[E]از اون دیار [F]دور",img:"🎁"},
 ];
 let requests = JSON.parse(localStorage.getItem('mezrab_requests') || 'null') || [
   {song:"کعبه",artist:"معین",note:"لطفا آکورد دقیقش رو بذارید"},
   {song:"یاور همیشه مومن",artist:"داریوش",note:"خیلی درخواست داریم"},
 ];
-function save(){ localStorage.setItem('mezrab_songs', JSON.stringify(songs)); localStorage.setItem('mezrab_requests', JSON.stringify(requests)); }
+function save(){ localStorage.setItem('mezrab_songs_v12', JSON.stringify(songs)); localStorage.setItem('mezrab_requests', JSON.stringify(requests)); }
+// پاک کردن کش قدیمی
+localStorage.removeItem('mezrab_songs');
 
-let currentFilter="all", currentDetail=null, transposeSteps=0, autoInterval=null;
+let currentFilter="all", currentDetail=null, transposeSteps=0, autoInterval=null, fontSize=14, chordsOnly=false;
+const CHROMATIC=["C","C#","D","D#","E","F","F#","G","G#","A","A#","B"];
+const CHROMATIC_FLAT=["C","Db","D","Eb","E","F","Gb","G","Ab","A","Bb","B"];
 
 // TABS
 function switchTab(tab){
@@ -275,10 +331,8 @@ function switchTab(tab){
   document.getElementById('tab-chords').style.display=tab==='chords'?'block':'none';
   document.getElementById('songDetail').style.display='none';
   if(tab!=='tuner' && isTuning) toggleTuner();
-  // update URL for PWA shortcuts
   history.replaceState(null,'','?tab='+tab);
 }
-// check URL param
 const params=new URLSearchParams(location.search);
 if(params.get('tab')) switchTab(params.get('tab'));
 
@@ -379,7 +433,7 @@ function tapTempo(){
   }
 }
 
-// CHORDS
+// CHORDS LIST
 function renderSongs(){
   const list=document.getElementById('songList');
   let q=document.getElementById('searchInput').value.trim().toLowerCase();
@@ -392,7 +446,11 @@ function renderSongs(){
   list.innerHTML=filtered.map(s=>`
     <div class="song" onclick="openSong(${s.id})">
       <div class="song-img">${s.img}</div>
-      <div style="flex:1;min-width:0"><b>${s.title}</b><br><small>${s.artist}</small><div class="song-meta">${s.key} • ${s.chords.join(' - ')} • ${catName(s.cat)}</div></div>
+      <div style="flex:1;min-width:0">
+        <b>${s.title}</b> <small style="color:#ff6b35">• ${s.rhythm||'4/4'}</small><br>
+        <small>${s.artist}</small>
+        <div class="song-meta">گام: ${s.key} • ${s.chords.join(' - ')} • ${catName(s.cat)} • ${s.tempo||''} BPM</div>
+      </div>
       <div style="color:#232731;font-size:18px">‹</div>
     </div>
   `).join('') || `<p style="text-align:center;color:#5a6070;font-size:12px;padding:12px">نتیجه‌ای یافت نشد</p>`;
@@ -403,15 +461,15 @@ function filterSongs(){ renderSongs(); }
 renderSongs(); renderAdminRequests();
 
 function openSong(id){
-  currentDetail=songs.find(s=>s.id===id); transposeSteps=0;
+  currentDetail=songs.find(s=>s.id===id); transposeSteps=0; chordsOnly=false;
   document.getElementById('tab-chords').style.display='none';
   document.getElementById('tab-metronome').style.display='none';
   document.getElementById('tab-tuner').style.display='none';
   document.getElementById('songDetail').style.display='block';
   document.getElementById('dTitle').textContent=currentDetail.title;
   document.getElementById('dArtist').textContent=currentDetail.artist+" • "+catName(currentDetail.cat);
+  document.getElementById('dKicker').textContent="آکورد " + currentDetail.title + " " + currentDetail.artist;
   renderDetail();
-  // SEO: update title
   document.title = currentDetail.title + " - " + currentDetail.artist + " | Mezrab App";
   history.pushState(null,'',`?song=${id}`);
 }
@@ -420,30 +478,119 @@ function closeDetail(){
   document.getElementById('tab-chords').style.display='block';
   document.title = "Mezrab App - مضراب | کوک گیتار + مترونوم + آکورد ایرانی";
   history.pushState(null,'','?tab=chords');
-  if(autoInterval){ clearInterval(autoInterval); autoInterval=null; document.getElementById('autoBtn').textContent="▶️ اسکرول"; }
+  if(autoInterval){ clearInterval(autoInterval); autoInterval=null; document.getElementById('autoBtn').textContent="▶️ اسکرول خودکار"; }
 }
-const CHROMATIC=["C","C#","D","D#","E","F","F#","G","G#","A","A#","B"];
 function transposeChord(ch,steps){
-  let m=ch.match(/^([A-G]#?)(.*)$/); if(!m) return ch;
+  let m=ch.match(/^([A-G]#?b?)(.*)$/); if(!m) return ch;
   let root=m[1], suffix=m[2]||"";
-  let idx=CHROMATIC.indexOf(root); if(idx<0) return ch;
-  return CHROMATIC[(idx+steps%12+12)%12]+suffix;
+  // normalize flats to sharps index
+  let idx=CHROMATIC.indexOf(root);
+  if(idx<0) idx=CHROMATIC_FLAT.indexOf(root);
+  if(idx<0) return ch;
+  let newIdx=(idx+steps%12+12)%12;
+  return CHROMATIC[newIdx]+suffix;
 }
-function transpose(dir){ transposeSteps+=dir; document.getElementById('transposeVal').textContent=(transposeSteps>0?"+":"")+transposeSteps; renderDetail(); }
+function transpose(dir){ transposeSteps+=dir; renderDetail(); }
+function setTransposeTo(note){
+  // calculate steps from original key to target note
+  let origIdx=CHROMATIC.indexOf(currentDetail.key.replace(/m$/,'')) // strip m
+  if(origIdx<0) origIdx=CHROMATIC_FLAT.indexOf(currentDetail.key.replace(/m$/,''));
+  let targetIdx=CHROMATIC.indexOf(note);
+  if(targetIdx<0) targetIdx=CHROMATIC_FLAT.indexOf(note);
+  if(origIdx>=0 && targetIdx>=0){
+    transposeSteps = targetIdx - origIdx;
+    renderDetail();
+  }
+}
 function renderDetail(){
   if(!currentDetail) return;
-  let chords=currentDetail.chords.map(c=>transposeChord(c,transposeSteps));
-  document.getElementById('chordDiagrams').innerHTML=chords.map(c=>`<span class="chip"><b>${c}</b></span>`).join('');
-  document.getElementById('keyVal').textContent=transposeChord(currentDetail.key,transposeSteps);
-  document.getElementById('capoVal').textContent="0";
-  let raw=currentDetail.lyrics;
-  let html=raw.replace(/\[([^\]]+)\]/g,(m,ch)=>`<span class="chord">${transposeChord(ch,transposeSteps)}</span> `);
-  document.getElementById('lyrics').innerHTML=html;
+  // meta grid مثل akord.ir
+  document.getElementById('metaGrid').innerHTML = `
+    <div class="meta-item"><small>ریتم</small><b>${currentDetail.rhythm||'4/4'}</b></div>
+    <div class="meta-item"><small>تمپو</small><b>${currentDetail.tempo||120}</b></div>
+    <div class="meta-item"><small>گام</small><b style="color:#ff6b35">${transposeChord(currentDetail.key, transposeSteps)}</b></div>
+    <div class="meta-item"><small>کاپو</small><b>${currentDetail.capo||0}</b></div>
+  `;
+  // transpose bar
+  let origKeyRoot = currentDetail.key.replace(/m.*$/,'').replace(/#|b/g, m=>m); // crude
+  // build 12 buttons
+  let bar = document.getElementById('transposeBar');
+  bar.innerHTML = CHROMATIC.map(n=>{
+    let active = transposeChord(currentDetail.key, transposeSteps) === n || transposeChord(currentDetail.key, transposeSteps) === n+'m';
+    // also check with m
+    return `<button class="tpose ${active?'active':''}" onclick="setTransposeTo('${n}')">${n}</button>`;
+  }).join('');
+  // also add flat variants for visual
+  // diagrams
+  let chords = currentDetail.chords.map(c=>transposeChord(c, transposeSteps));
+  document.getElementById('chordDiagrams').innerHTML = chords.map(c=>`
+    <div class="chord-diag"><b>${c}</b><small>●○ diagram</small></div>
+  `).join('');
+  document.getElementById('keyVal').textContent = transposeChord(currentDetail.key, transposeSteps);
+  document.getElementById('capoVal').textContent = currentDetail.capo||0;
+  document.getElementById('rhythmVal').textContent = currentDetail.rhythm||'4/4';
+  document.getElementById('transposeVal').textContent = (transposeSteps>0?"+":"")+transposeSteps;
+
+  // lyrics parsing - FIXED: آکورد واقعا بالای شعر (مثل akord.ir)
+  let raw = currentDetail.lyrics;
+  let lines = raw.split('\n');
+  let html = '';
+  lines.forEach(line=>{
+    line=line.trim();
+    if(!line){ html+=`<div style="height:10px"></div>`; return; }
+    if(line.match(/^\[(بند|کورس|اینترو|ورس|pre|chorus|verse|intro)\]/i)){
+      let label=line.replace(/[\[\]]/g,'');
+      html+=`<div class="section-label">${label}</div>`;
+      return;
+    }
+    // Parse: [Chord]text [Chord]text ...
+    // هر [Chord] به کلمه بعدش میچسبه -> آکورد بالای همون کلمه
+    let regex=/\[([^\]]+)\]([^\[]*)/g;
+    let m;
+    let blocks='';
+    let hasMatch=false;
+    while((m=regex.exec(line))!==null){
+      hasMatch=true;
+      let chord=transposeChord(m[1].trim(), transposeSteps);
+      let text=m[2]||'';
+      // اگر text خالیه (یعنی آکورد آخر خط)، یه فاصله بذار
+      if(!text.trim()) text='♪';
+      blocks+=`<span class="word-block"><span class="word-chord">${chord}</span><span class="word-lyric" style="font-size:${fontSize}px">${text}</span></span>`;
+    }
+    if(!hasMatch){
+      // خط بدون آکورد (فقط شعر)
+      blocks+=`<span class="word-block no-chord"><span class="word-chord"></span><span class="word-lyric" style="font-size:${fontSize}px">${line}</span></span>`;
+    } else {
+      // اگر اول خط بدون آکورد شروع شده (متن قبل از اولین [ ])
+      let firstIdx=line.indexOf('[');
+      if(firstIdx>0){
+        let before=line.substring(0, firstIdx);
+        blocks=`<span class="word-block no-chord"><span class="word-chord"></span><span class="word-lyric" style="font-size:${fontSize}px">${before}</span></span>` + blocks;
+      }
+    }
+    html+=`<div class="sheet-line">${blocks}</div>`;
+  });
+  if(chordsOnly){
+    // only chords, hide lyrics
+    document.getElementById('songSheet').innerHTML = `<div style="font-family:'JetBrains Mono',monospace;color:#ff6b35;line-height:2">${chords.join('  -  ')}</div>`;
+  } else {
+    document.getElementById('songSheet').innerHTML = html;
+  }
+}
+function toggleChordsOnly(){
+  chordsOnly=!chordsOnly;
+  document.getElementById('chordsOnlyBtn').classList.toggle('active', chordsOnly);
+  document.getElementById('chordsOnlyBtn').textContent = chordsOnly?'نمایش شعر':'فقط آکورد';
+  renderDetail();
+}
+function changeFont(d){
+  fontSize=Math.min(20, Math.max(11, fontSize+d));
+  renderDetail();
 }
 function toggleAuto(){
   let btn=document.getElementById('autoBtn');
-  if(autoInterval){ clearInterval(autoInterval); autoInterval=null; btn.textContent="▶️ اسکرول"; }
-  else{ btn.textContent="⏸️ توقف"; autoInterval=setInterval(()=>{ document.querySelector('.content').scrollTop+=1; }, 80); }
+  if(autoInterval){ clearInterval(autoInterval); autoInterval=null; btn.textContent="▶️ اسکرول خودکار"; btn.classList.remove('active'); }
+  else{ btn.textContent="⏸️ توقف"; btn.classList.add('active'); autoInterval=setInterval(()=>{ document.querySelector('.content').scrollTop+=1; }, 50); }
 }
 function shareSong(){
   if(navigator.share){ navigator.share({title: currentDetail.title, text: `آکورد ${currentDetail.title} - ${currentDetail.artist} رو تو Mezrab App ببین!`, url: location.href}); }
@@ -453,6 +600,7 @@ function shareApp(){
   if(navigator.share){ navigator.share({title:"Mezrab App", text:"بهترین اپ کوک گیتار و آکورد ایرانی!", url: location.href}); }
   else{ navigator.clipboard.writeText(location.href); showToast("✅ لینک کپی شد"); }
 }
+function exportPDF(){ window.print(); }
 
 // REQUEST / ADMIN
 function openRequest(){ document.getElementById('requestModal').classList.add('open'); }
@@ -484,10 +632,13 @@ function addSong(){
   let title=document.getElementById('admTitle').value.trim(), artist=document.getElementById('admArtist').value.trim();
   if(!title||!artist) return showToast("نام آهنگ و خواننده رو وارد کن");
   let cat=document.getElementById('admCat').value, key=document.getElementById('admKey').value||"Am";
+  let rhythm=document.getElementById('admRhythm').value||"4/4";
+  let tempo=parseInt(document.getElementById('admTempo').value)||120;
+  let capo=parseInt(document.getElementById('admCapo').value)||0;
   let chords=(document.getElementById('admChords').value||"Am").split(',').map(s=>s.trim()).filter(Boolean);
   let lyrics=document.getElementById('admLyrics').value||`[${chords[0]}]${title}`;
   let newId=songs.length?Math.max(...songs.map(s=>s.id))+1:1;
-  songs.unshift({id:newId,title,artist,cat,key,chords,lyrics,img:"🎵"});
+  songs.unshift({id:newId,title,artist,cat,key,rhythm,tempo,capo,chords,lyrics,img:"🎵"});
   save(); renderSongs();
   closeModal('adminModal');
   showToast("✅ «"+title+"» اضافه شد");
@@ -504,8 +655,7 @@ function showToast(msg){
   let t=document.getElementById('toast'); t.textContent=msg; t.classList.add('show'); setTimeout(()=>t.classList.remove('show'),2500);
 }
 document.querySelectorAll('.modal').forEach(m=>m.addEventListener('click',e=>{ if(e.target===m) m.classList.remove('open'); }));
-// handle deep link
 if(params.get('song')){ const id=parseInt(params.get('song')); if(songs.find(s=>s.id===id)) setTimeout(()=>openSong(id),300); }
 </script>
-</body>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a6511004a8123a64',t:'MTc5NjQ1Mjg1OQ=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a6511004a8123a64',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
 </html>
